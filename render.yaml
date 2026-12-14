@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: uems-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: DEMO_MODE
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: DEMO_ACCESS_CODE
+        sync: false
+      - key: SECRET_KEY
+        sync: false

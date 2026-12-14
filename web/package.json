@@ -1,0 +1,7 @@
+{
+  "name": "uems-web",
+  "private": true,
+  "scripts": { "build": "esbuild src/main.jsx --bundle --minify --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=../static/app.js" },
+  "dependencies": { "react": "^19.2.0", "react-dom": "^19.2.0", "react-icons": "^5.5.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
