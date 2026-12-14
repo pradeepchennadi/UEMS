@@ -1,3 +1,68 @@
+
+# UEMS — University Examination Management System
+
+<p align="center">
+  <strong>A role-based examination management platform built with React, Flask and SQLite.</strong>
+</p>
+
+<p align="center">
+  <img src="static/logo.png" width="110" alt="UEMS Logo">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-Backend-blue?logo=python">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react">
+  <img src="https://img.shields.io/badge/Flask-API-black?logo=flask">
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite">
+  <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker">
+  <img src="https://img.shields.io/badge/GitHub-Actions-CI-blue?logo=githubactions">
+</p>
+
+<p align="center">
+  <a href="https://github.com/pradeepchennadi/UEMS">Repository</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/DEPLOYMENT.md">Deployment Guide</a>
+</p>
+
+---
+
+## Project Overview
+
+UEMS is a demonstration platform designed to simplify university examination workflows through a centralized application.
+
+It brings together student records, examination scheduling, hall planning, seating allocation, hall tickets, results and administrative operations.
+
+**Key capabilities**
+- Role-based dashboards and access permissions.
+- Student management and academic records.
+- Examination scheduling and conflict analysis.
+- Visual examination hall planning and seating allocation.
+- Hall ticket generation and examination operations.
+- Reports, analytics and audit logs.
+
+## Application Screenshots
+
+### Login
+![UEMS Login](docs/screenshots/login.png)
+
+### Dashboard
+![UEMS Dashboard](docs/screenshots/dashboard.png)
+
+### Student Management
+![Student Management](docs/screenshots/students.png)
+
+### Examination Scheduling
+![Examination Scheduling](docs/screenshots/exam-scheduling.png)
+
+### Hall Allocation
+![Hall Allocation](docs/screenshots/hall-allocation.png)
+
+### Reports and Analytics
+![Reports](docs/screenshots/reports.png)
+
+---
+
+
 # UEMS: University Examination Management System
 **Generic demonstration build with synthetic DEMO DATA only.**
 

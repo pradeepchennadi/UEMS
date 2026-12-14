@@ -1,26 +1,60 @@
-# UEMS architecture (demo deployment)
+﻿# UEMS – System Architecture
 
-UEMS is currently a Flask + SQLite application that serves a prebuilt React bundle
-from `static/`. The `web/src/` tree is the frontend source; the Docker build runs
-its esbuild script and copies the generated bundle into the runtime image.
+UEMS is a web-based examination management demonstration system built using React 19, Flask and SQLite.
 
-## Runtime
+## 1. High-Level Architecture
 
-- Flask application entry point: `run:app`
-- Production WSGI server: Gunicorn
-- HTTP listener: `0.0.0.0:$PORT`
+```mermaid
+flowchart TD
+    A[Users: Admin / COE / Faculty / Student] --> B[React 19 Frontend]
+    B <-->|HTTP / JSON| C[Flask REST API]
+    C --> D[Authentication and Role Permissions]
+    D --> E[Examination Management Logic]
+    E <-->|SQL Queries| F[(SQLite Database)]
+    C --> G[Static Files and Uploaded Assets]
+```
+
+## 2. Deployment Architecture
+
+```mermaid
+flowchart TD
+    A[Developer] --> B[GitHub Repository]
+    B --> C[Docker Build]
+    C --> D[Docker Image]
+    D --> E[Cloud Hosting]
+    E --> F[Gunicorn]
+    F --> G[Flask Application]
+    G <--> H[(SQLite Database)]
+    I[User Browser] <-->|HTTP / HTTPS| E
+```
+
+## 3. Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, JavaScript, CSS |
+| Backend | Python, Flask |
+| API | Flask REST endpoints |
+| Database | SQLite |
+| WSGI | Gunicorn |
+| Containerization | Docker, Docker Compose |
+| Build | Node.js, npm |
+| CI | GitHub Actions |
+| Deployment configuration | Render |
+
+## 4. Runtime Details
+
+- Application entry point: `run:app`
 - Health endpoint: `/healthz`
-- Database: SQLite file selected by `UEMS_DB`
-- Demo database is initialized by `run.py` on first startup.
+- HTTP listener: `0.0.0.0:$PORT`
+- Database path: Configured using `UEMS_DB`
+- Frontend: Prebuilt React bundle served from `static/`
+- Local persistence: Docker named volume `uems_data`
 
-The container runs as a non-root user. Local Docker Compose stores SQLite data in
-the named `uems_data` volume. A cloud host must provide persistent storage if demo
-changes must survive restarts and deployments. A free ephemeral instance is only
-suitable for a disposable demonstration.
+## 5. Database and Deployment Considerations
 
-## Important limitation
+The application currently uses Python's built-in `sqlite3` module. It is not PostgreSQL-backed.
 
-The current data layer uses `sqlite3` directly. It is not a PostgreSQL-backed
-application. Do not point `UEMS_DB` at a PostgreSQL URL. A PostgreSQL migration
-requires a planned data-access and SQL compatibility change, plus migration and
-restore tests.
+Docker Compose uses a named volume for local persistence. Cloud deployments require persistent storage if application changes must survive restarts and redeployments.
+
+This is a demonstration application and is not production-ready university infrastructure.
